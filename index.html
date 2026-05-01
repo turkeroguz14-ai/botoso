@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botoso Mobilya</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ee;--surface:#fff;--border:#e8e2d9;--border2:#d4ccc0;--text:#1a1714;--text2:#6b6560;--text3:#9e988f;--accent:#c8a882;--accent-dark:#a8865e;--accent-light:#f0e8dc;--green:#4a7c5f;--green-light:#e8f3ec;--red:#c0392b;--red-light:#fdecea;--orange:#d4823a;--orange-light:#fdf0e6;--blue:#2c5f8a;--blue-light:#e8f0f7;--purple:#6b4c8a;--purple-light:#f0eaf7;--sidebar-w:220px;--radius:10px;--radius-sm:6px;--shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);--shadow-md:0 4px 12px rgba(0,0,0,0.10),0 1px 3px rgba(0,0,0,0.06)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+.login-wrap{display:flex;align-items:center;justify-content:center;height:100vh;background:var(--bg)}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:40px;width:360px;box-shadow:var(--shadow-md)}
+.login-logo{font-family:'DM Serif Display',serif;font-size:32px;color:var(--accent);text-align:center;margin-bottom:4px}
+.login-sub{text-align:center;font-size:11px;color:var(--text3);margin-bottom:28px;text-transform:uppercase;letter-spacing:1px}
+.login-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;cursor:pointer;transition:all 0.15s;background:var(--surface)}
+.login-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.login-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white;flex-shrink:0}
+.login-info p{font-weight:600;font-size:14px}.login-info span{font-size:11px;color:var(--text3)}
+.app-layout{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar-w);background:var(--text);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sidebar-logo h1{font-family:'DM Serif Display',serif;font-size:22px;color:var(--accent)}
+.sidebar-logo p{font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.8px;margin-top:1px}
+.sidebar-user{padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+.s-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0}
+.s-name{font-size:13px;font-weight:500;color:white}.s-role{font-size:10px;color:rgba(255,255,255,0.4)}
+.sidebar-nav{flex:1;padding:10px 0}
+.nav-section{padding:10px 18px 4px;font-size:10px;font-weight:600;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:1px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;transition:all 0.15s;color:rgba(255,255,255,0.55);font-size:13px;border-left:3px solid transparent}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85)}
+.nav-item.active{background:rgba(200,168,130,0.12);color:var(--accent);border-left-color:var(--accent)}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--red);color:white;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px}
+.sidebar-bottom{padding:12px 18px;border-top:1px solid rgba(255,255,255,0.08)}
+.btn-logout{width:100%;padding:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-sm);color:rgba(255,255,255,0.55);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-logout:hover{background:rgba(255,255,255,0.13);color:white}
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:60px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;flex-shrink:0}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:20px;flex:1}
+.page-content{flex:1;overflow-y:auto;padding:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-family:'DM Serif Display',serif;font-size:17px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.stat-value{font-family:'DM Serif Display',serif;font-size:28px;margin-top:4px;line-height:1}
+.stat-sub{font-size:12px;color:var(--text3);margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--text);color:white}.btn-primary:hover{background:#2d2926}
+.btn-accent{background:var(--accent);color:white}.btn-accent:hover{background:var(--accent-dark)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}.btn-outline:hover{background:var(--bg)}
+.btn-ghost{background:transparent;color:var(--text2)}.btn-ghost:hover{background:var(--bg)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-danger{background:var(--red);color:white}.btn-danger:hover{background:#a93226}
+.btn-green{background:var(--green);color:white}.btn-green:hover{background:#3d6b50}
+.btn-wa{background:#25D366;color:white}.btn-wa:hover{background:#1dba58}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:var(--green-light);color:var(--green)}.badge-red{background:var(--red-light);color:var(--red)}
+.badge-orange{background:var(--orange-light);color:var(--orange)}.badge-blue{background:var(--blue-light);color:var(--blue)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}.badge-grey{background:var(--border);color:var(--text2)}
+.badge-accent{background:var(--accent-light);color:var(--accent-dark)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:2px solid var(--border)}
+thead th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg)}
+tbody td{padding:11px 12px;font-size:13px;vertical-align:middle}
+.td-mono{font-family:monospace;font-size:12px;color:var(--text2)}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
+.form-control{width:100%;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);outline:none;transition:border-color 0.15s}
+.form-control:focus{border-color:var(--accent)}
+.form-control::placeholder{color:var(--text3)}
+select.form-control{cursor:pointer}
+textarea.form-control{resize:vertical;min-height:72px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.ac-wrap{position:relative}
+.ac-list{position:absolute;top:100%;left:0;right:0;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-sm);box-shadow:var(--shadow-md);z-index:200;max-height:200px;overflow-y:auto}
+.ac-item{padding:8px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border)}
+.ac-item:last-child{border-bottom:none}.ac-item:hover{background:var(--accent-light)}
+.ac-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.modal-overlay{position:fixed;inset:0;background:rgba(26,23,20,0.55);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(2px)}
+.modal{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-md);width:560px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal-lg{width:720px}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-family:'DM Serif Display',serif;font-size:19px}
+.modal-body{padding:20px 24px}
+.modal-footer{padding:14px 24px 20px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--border)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text3);padding:2px 6px;border-radius:4px}
+.modal-close:hover{background:var(--bg)}
+.alert{padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px}
+.alert-warning{background:var(--orange-light);color:var(--orange);border:1px solid #f5c89a}
+.alert-danger{background:var(--red-light);color:var(--red);border:1px solid #f5b7b1}
+.alert-success{background:var(--green-light);color:var(--green);border:1px solid #a8d5b8}
+.alert-info{background:var(--blue-light);color:var(--blue);border:1px solid #9fc3de}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.empty-state{text-align:center;padding:48px 24px;color:var(--text3)}
+.empty-icon{font-size:36px;margin-bottom:12px}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.page-header h2{font-family:'DM Serif Display',serif;font-size:22px}
+.tabs{display:flex;gap:2px;background:var(--bg);border-radius:var(--radius-sm);padding:3px;margin-bottom:16px;border:1px solid var(--border)}
+.tab{padding:6px 14px;border-radius:5px;font-size:13px;cursor:pointer;color:var(--text2);font-weight:500;transition:all 0.15s}
+.tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.clink{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.clink:hover{color:var(--accent-dark)}
+.text-sm{font-size:12px}.text-xs{font-size:11px}.text-muted{color:var(--text3)}.fw-6{font-weight:600}
+.sec-title{font-family:'DM Serif Display',serif;font-size:15px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--text);color:white;padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;animation:sIn 0.2s ease;max-width:320px}
+.toast-success{border-left:4px solid var(--green)}.toast-error{border-left:4px solid var(--red)}.toast-info{border-left:4px solid var(--accent)}
+@keyframes sIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.del-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+.del-num{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);width:28px;text-align:center;flex-shrink:0}
+.del-info{flex:1}.del-cust{font-weight:600;font-size:14px}.del-addr{font-size:12px;color:var(--text3);margin-top:2px}
+.del-actions{display:flex;gap:6px;flex-shrink:0}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden}
+.week-cell{background:var(--surface);min-height:180px}
+.wc-header{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.wc-date{font-size:12px;font-weight:700;color:var(--accent-dark)}
+.wc-day{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.wc-body{padding:6px 12px}
+.we{border-bottom:1px dashed var(--border);padding:6px 0;font-size:12px}
+.we:last-child{border-bottom:none}
+.we-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.we-name{font-weight:700;font-size:12px}.we-kesin{font-weight:700;color:var(--red);font-size:11px}
+.we-ilce{font-size:11px;color:var(--text2)}.we-urun{color:var(--text2);font-size:12px;margin-top:3px;line-height:1.5}
+.we-not{color:var(--red);font-size:11px;font-weight:600;margin-top:3px}
+.wc-add{display:flex;align-items:center;justify-content:center;padding:7px;border-top:1px dashed var(--border);cursor:pointer;color:var(--text3);font-size:12px;transition:all 0.15s}
+.wc-add:hover{background:var(--accent-light);color:var(--accent-dark)}
+.chart-container{position:relative;height:240px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var USERS=[{id:'turker',name:'Turker',role:'admin',color:'#c8a882'},{id:'ahmet',name:'Ahmet',role:'satis',color:'#4a7c5f'},{id:'fatma',name:'Fatma',role:'satis',color:'#6b4c8a'},{id:'murat',name:'Murat',role:'teslimat',color:'#2c5f8a'}];
+var KATEGORILER=['Koltuk','Kose Koltuk','Yatak Odasi','Yemek Odasi','TV Unitesi','Tamamlayici'];
+var MAGAZALAR=['Masko','Modoko','Online','Diger'];
+var DURUMLAR=['Siparis Alindi','Olcu Bekleniyor','Kumas Secimi','Uretimde','Fason','Depoda','Teslimatta','Teslim Edildi','Iptal'];
+var DURUM_BADGE={'Siparis Alindi':'badge-blue','Olcu Bekleniyor':'badge-orange','Kumas Secimi':'badge-purple','Uretimde':'badge-orange','Fason':'badge-orange','Depoda':'badge-accent','Teslimatta':'badge-blue','Teslim Edildi':'badge-green','Iptal':'badge-red'};
+var KUMAS_DURUMLAR=['Siparis Cekildi','Magazaya Geldi','Is Emri Yazildi','Alici Firmaya Kargolandı','Alici Firmaya Ulasti'];
+var FASON_DURUMLAR=['Siparis Verildi','Uretimde','Hazir','Teslim Edildi','Iptal'];
+var FASON_BADGE={'Siparis Verildi':'badge-orange','Uretimde':'badge-blue','Hazir':'badge-accent','Teslim Edildi':'badge-green','Iptal':'badge-red'};
+var FASONCU=['Mehmet Usta','Ali Bey Fason','Kardesler Doseme','Marmara Mobilya','Ozel Fason'];
+var GUNLER=['Pazartesi','Sali','Carsamba','Persembe','Cuma','Cumartesi','Pazar'];
+var Store=(function(){
+  function get(k,d){try{var r=localStorage.getItem('bts2_'+k);return r?JSON.parse(r):d;}catch(e){return d;}}
+  function set(k,v){try{localStorage.setItem('bts2_'+k,JSON.stringify(v));}catch(e){}}
+  function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+  return{get:get,set:set,genId:genId};
+})();
+(function seed(){
+  if((Store.get('sip',null)||[]).length>0)return;
+  var n=Date.now(),d=86400000;
+  Store.set('mst',[
+    {id:'m1',ad:'Ayse Kaya',tel:'+905321112233',tel2:'',ad2:'',adres:'Atasehir, Mimar Sinan Sok. 12/3',teklifNo:'TKL-001'},
+    {id:'m2',ad:'Mehmet Demir',tel:'+905334455667',tel2:'',ad2:'',adres:'Kadikoy, Moda Cad. 45',teklifNo:'TKL-002'},
+    {id:'m3',ad:'Zeynep Arslan',tel:'+905412223344',tel2:'',ad2:'',adres:'Uskudar, Camlica Sok. 8',teklifNo:'TKL-003'}
+  ]);
+  Store.set('sip',[
+    {id:Store.genId(),mId:'m1',mAd:'Ayse Kaya',mTel:'+905321112233',mTel2:'',mAd2:'',mAdres:'Atasehir, Mimar Sinan Sok. 12/3',teklifNo:'TKL-001',urun:'L Kose Koltuk',kat:'Kose Koltuk',kumasKod:'KS-2241-BEJ',renk:'Bej',magaza:'Masko',personel:'ahmet',fiyat:28500,durum:'Depoda',fason:'Ali Bey Fason',sipTarih:new Date(n-22*d).toISOString().slice(0,10),bekTeslim:new Date(n+2*d).toISOString().slice(0,10),notlar:'',iptalSebep:'',tesbih:false},
+    {id:Store.genId(),mId:'m2',mAd:'Mehmet Demir',mTel:'+905334455667',mTel2:'',mAd2:'',mAdres:'Kadikoy, Moda Cad. 45',teklifNo:'TKL-002',urun:'Koltuk 3+2+1',kat:'Koltuk',kumasKod:'KS-1180-ANT',renk:'Antrasit',magaza:'Modoko',personel:'fatma',fiyat:19800,durum:'Uretimde',fason:'Mehmet Usta',sipTarih:new Date(n-15*d).toISOString().slice(0,10),bekTeslim:new Date(n+8*d).toISOString().slice(0,10),notlar:'',iptalSebep:'',tesbih:false},
+    {id:Store.genId(),mId:'m3',mAd:'Zeynep Arslan',mTel:'+905412223344',mTel2:'',mAd2:'',mAdres:'Uskudar, Camlica Sok. 8',teklifNo:'TKL-003',urun:'Yatak Odasi Takimi',kat:'Yatak Odasi',kumasKod:'',renk:'Beyaz Parlak',magaza:'Masko',personel:'ahmet',fiyat:45000,durum:'Fason',fason:'Kardesler Doseme',sipTarih:new Date(n-20*d).toISOString().slice(0,10),bekTeslim:new Date(n-2*d).toISOString().slice(0,10),notlar:'',iptalSebep:'',tesbih:false}
+  ]);
+  Store.set('kms',[
+    {id:Store.genId(),mAd:'Ayse Kaya',sipTarih:new Date(n-20*d).toISOString().slice(0,10),firma:'Koza Kumas',kumasKod:'KS-2241-BEJ',metraj:12,durum:'Alici Firmaya Ulasti',guncelleme:new Date(n-3*d).toISOString().slice(0,10)},
+    {id:Store.genId(),mAd:'Mehmet Demir',sipTarih:new Date(n-12*d).toISOString().slice(0,10),firma:'Mercan Tekstil',kumasKod:'KS-1180-ANT',metraj:8,durum:'Magazaya Geldi',guncelleme:new Date(n-1*d).toISOString().slice(0,10)}
+  ]);
+  Store.set('fas',[
+    {id:Store.genId(),mAd:'Ayse Kaya',sipTarih:new Date(n-18*d).toISOString().slice(0,10),firma:'Ali Bey Fason',urunler:'L Kose Koltuk',detay:'Kol yuksekligi ozel',durum:'Teslim Edildi',guncelleme:new Date(n-5*d).toISOString().slice(0,10)},
+    {id:Store.genId(),mAd:'Mehmet Demir',sipTarih:new Date(n-10*d).toISOString().slice(0,10),firma:'Mehmet Usta',urunler:'Koltuk 3+2+1',detay:'',durum:'Uretimde',guncelleme:new Date(n-1*d).toISOString().slice(0,10)}
+  ]);
+  Store.set('gar',[{id:Store.genId(),sipId:'',mAd:'Zeynep Arslan',urun:'Yatak Odasi',tip:'Ariza',aciklama:'Cekmece raylari bozuk',durum:'Acik',tarih:new Date(n-5*d).toISOString().slice(0,10)}]);
+  Store.set('svk',[]);
+})();
+var Utils=(function(){
+  function fmtDate(d){if(!d)return'—';try{return new Date(d).toLocaleDateString('tr-TR');}catch(e){return d;}}
+  function fmtMoney(n){if(!n&&n!==0)return'—';return Number(n).toLocaleString('tr-TR')+' ₺';}
+  function daysUntil(d){if(!d)return null;return Math.ceil((new Date(d)-Date.now())/86400000);}
+  function isOverdue(bek,dur){if(!bek)return false;if(dur==='Teslim Edildi'||dur==='Iptal')return false;return new Date(bek)<new Date();}
+  function waLink(tel,msg){return'https://wa.me/'+tel.replace(/\D/g,'')+'?text='+encodeURIComponent(msg);}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function weekDates(offset){
+    var now=new Date(),day=now.getDay(),mon=day===0?-6:1-day;
+    var monday=new Date(now);monday.setDate(now.getDate()+mon+(offset||0)*7);
+    return Array.from({length:7},function(_,i){var d=new Date(monday);d.setDate(monday.getDate()+i);return d;});
+  }
+  function getUserName(id){var u=USERS.find(function(x){return x.id===id;});return u?u.name:id;}
+  function getUserColor(id){var u=USERS.find(function(x){return x.id===id;});return u?u.color:'#999';}
+  return{fmtDate:fmtDate,fmtMoney:fmtMoney,daysUntil:daysUntil,isOverdue:isOverdue,waLink:waLink,today:today,weekDates:weekDates,getUserName:getUserName,getUserColor:getUserColor};
+})();
+</script>
+<script type="text/babel">
+const {useState,useEffect,useCallback,useRef}=React;
+function useLS(key,def){
+  const [val,setVal]=useState(()=>Store.get(key,def));
+  const set=useCallback(function(nv){setVal(function(p){const n=typeof nv==='function'?nv(p):nv;Store.set(key,n);return n;});},[key]);
+  return[val,set];
+}
+function useToast(){
+  const [ts,setTs]=useState([]);
+  const show=useCallback(function(msg,type){const id=Date.now();setTs(p=>[...p,{id,msg,type:type||'info'}]);setTimeout(()=>setTs(p=>p.filter(t=>t.id!==id)),3200);},[]);
+  return[ts,show];
+}
+
+/* ── ATOMS ── */
+function Toasts({ts}){return React.createElement('div',{className:'toast-container'},(ts||[]).map(t=>React.createElement('div',{key:t.id,className:'toast toast-'+t.type},React.createElement('span',null,t.type==='success'?'✓':t.type==='error'?'✗':'ℹ'),React.createElement('span',null,t.msg))));}
+function SBadge({d}){var c=DURUM_BADGE[d]||'badge-grey';return React.createElement('span',{className:'badge '+c},d||'—');}
+function UBadge({uid}){var n=Utils.getUserName(uid),c=Utils.getUserColor(uid);return React.createElement('span',{style:{display:'inline-flex',alignItems:'center',gap:5,fontSize:12}},React.createElement('span',{style:{width:20,height:20,borderRadius:'50%',background:c,display:'inline-flex',alignItems:'center',justifyContent:'center',color:'white',fontSize:10,fontWeight:700}},n.charAt(0)),React.createElement('span',null,n));}
+function FG({label,children}){return React.createElement('div',{className:'form-group'},React.createElement('label',{className:'form-label'},label),children);}
+function Empty({icon,text}){return React.createElement('div',{className:'empty-state'},React.createElement('div',{className:'empty-icon'},icon||'📭'),React.createElement('p',null,text||'Kayit bulunamadi'));}
+
+function Modal({open,title,onClose,children,footer,lg}){
+  if(!open)return null;
+  return React.createElement('div',{className:'modal-overlay',onClick:e=>{if(e.target===e.currentTarget&&onClose)onClose();}},
+    React.createElement('div',{className:'modal'+(lg?' modal-lg':'')},
+      React.createElement('div',{className:'modal-header'},React.createElement('h2',null,title),React.createElement('button',{className:'modal-close',onClick:onClose},'×')),
+      React.createElement('div',{className:'modal-body'},children),
+      footer&&React.createElement('div',{className:'modal-footer'},footer)
+    )
+  );
+}
+
+function Confirm({open,title,msg,label,onClose,onOk}){
+  if(!open)return null;
+  return React.createElement(Modal,{open,title:title||'Emin misin?',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-danger',onClick:onOk},label||'Evet'))},React.createElement('p',{style:{fontSize:14}},msg));
+}
+
+/* ── AUTOCOMPLETE ── */
+function AcInput({value,onChange,onSelect,items,placeholder}){
+  const [open,setOpen]=useState(false);
+  const [q,setQ]=useState(value||'');
+  const ref=useRef(null);
+  useEffect(()=>{setQ(value||'');},[value]);
+  var filtered=(items||[]).filter(m=>q.length>0&&m.ad.toLowerCase().includes(q.toLowerCase())).slice(0,8);
+  function handleChange(e){setQ(e.target.value);onChange(e.target.value);setOpen(true);}
+  function handleSelect(m){setQ(m.ad);onSelect(m);setOpen(false);}
+  useEffect(()=>{function h(e){if(ref.current&&!ref.current.contains(e.target))setOpen(false);}document.addEventListener('mousedown',h);return()=>document.removeEventListener('mousedown',h);},[]);
+  return React.createElement('div',{className:'ac-wrap',ref},
+    React.createElement('input',{className:'form-control',value:q,onChange:handleChange,onFocus:()=>setOpen(true),placeholder:placeholder||'Ad Soyad veya kayitli musteri sec...'}),
+    open&&filtered.length>0&&React.createElement('div',{className:'ac-list'},filtered.map(m=>React.createElement('div',{key:m.id,className:'ac-item',onMouseDown:e=>{e.preventDefault();handleSelect(m);}},React.createElement('div',null,React.createElement('strong',null,m.ad)),React.createElement('div',{className:'ac-sub'},(m.tel||'')+(m.teklifNo?' · '+m.teklifNo:'')))))
+  );
+}
+
+/* ── MUSTERI FORM MODAL ── */
+function MusteriForm({open,onClose,onSave,item}){
+  var i=item||{};
+  const [f,setF]=useState({ad:i.ad||'',tel:i.tel||'',tel2:i.tel2||'',ad2:i.ad2||'',adres:i.adres||'',teklifNo:i.teklifNo||''});
+  const u=(k,v)=>setF(p=>({...p,[k]:v}));
+  useEffect(()=>{var i2=item||{};setF({ad:i2.ad||'',tel:i2.tel||'',tel2:i2.tel2||'',ad2:i2.ad2||'',adres:i2.adres||'',teklifNo:i2.teklifNo||''});},[item,open]);
+  function go(){if(!f.ad||!f.tel){alert('Ad ve telefon zorunlu');return;}onSave(f);}
+  return React.createElement(Modal,{open,title:item?'Musteri Duzenle':'+ Yeni Musteri',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-primary',onClick:go},'Kaydet'))},
+    React.createElement('div',{className:'form-row'},FG({label:'Ad Soyad *'},React.createElement('input',{className:'form-control',value:f.ad,onChange:e=>u('ad',e.target.value),placeholder:'Birincil isim soyisim'})),FG({label:'Cep No *'},React.createElement('input',{className:'form-control',value:f.tel,onChange:e=>u('tel',e.target.value)}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Ikincil Kisi Ad Soyad'},React.createElement('input',{className:'form-control',value:f.ad2,onChange:e=>u('ad2',e.target.value),placeholder:'Istege bagli'})),FG({label:'Ikincil Cep No'},React.createElement('input',{className:'form-control',value:f.tel2,onChange:e=>u('tel2',e.target.value)}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Teklif No'},React.createElement('input',{className:'form-control',value:f.teklifNo,onChange:e=>u('teklifNo',e.target.value),placeholder:'TKL-XXX'})),FG({label:'Sehir'},React.createElement('input',{className:'form-control',defaultValue:'Istanbul'}))),
+    FG({label:'Adres'},React.createElement('textarea',{className:'form-control',value:f.adres,onChange:e=>u('adres',e.target.value)}))
+  );
+}
+
+/* ── SIPARIS FORM MODAL ── */
+function SiparisForm({open,onClose,onSave,item,currentUser,musteriler}){
+  var i=item||{};
+  const [f,setF]=useState({mAd:i.mAd||'',mTel:i.mTel||'',mTel2:i.mTel2||'',mAd2:i.mAd2||'',mAdres:i.mAdres||'',teklifNo:i.teklifNo||'',mId:i.mId||'',urun:i.urun||'',kat:i.kat||KATEGORILER[0],kumasKod:i.kumasKod||'',renk:i.renk||'',magaza:i.magaza||MAGAZALAR[0],personel:i.personel||currentUser||'ahmet',fiyat:i.fiyat||'',durum:i.durum||'Siparis Alindi',fason:i.fason||'',sipTarih:i.sipTarih||Utils.today(),bekTeslim:i.bekTeslim||'',notlar:i.notlar||'',tesbih:i.tesbih||false});
+  const u=(k,v)=>setF(p=>({...p,[k]:v}));
+  useEffect(()=>{var i2=item||{};setF({mAd:i2.mAd||'',mTel:i2.mTel||'',mTel2:i2.mTel2||'',mAd2:i2.mAd2||'',mAdres:i2.mAdres||'',teklifNo:i2.teklifNo||'',mId:i2.mId||'',urun:i2.urun||'',kat:i2.kat||KATEGORILER[0],kumasKod:i2.kumasKod||'',renk:i2.renk||'',magaza:i2.magaza||MAGAZALAR[0],personel:i2.personel||currentUser||'ahmet',fiyat:i2.fiyat||'',durum:i2.durum||'Siparis Alindi',fason:i2.fason||'',sipTarih:i2.sipTarih||Utils.today(),bekTeslim:i2.bekTeslim||'',notlar:i2.notlar||'',tesbih:i2.tesbih||false});},[item,open]);
+  function selMusteri(m){setF(p=>({...p,mAd:m.ad,mTel:m.tel||'',mTel2:m.tel2||'',mAd2:m.ad2||'',mAdres:m.adres||'',teklifNo:m.teklifNo||'',mId:m.id}));}
+  function go(){if(!f.mAd||!f.urun){alert('Musteri adi ve urun zorunlu');return;}onSave(f);}
+  var su=USERS.filter(x=>x.role!=='teslimat');
+  return React.createElement(Modal,{open,title:item?'Siparis Duzenle':'Yeni Siparis',onClose,lg:true,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-primary',onClick:go},item?'Guncelle':'Kaydet'))},
+    React.createElement('div',{className:'sec-title'},'Musteri Bilgileri'),
+    FG({label:'Ad Soyad * (kayitli musteri sec veya yeni yaz)'},React.createElement(AcInput,{value:f.mAd,onChange:v=>u('mAd',v),onSelect:selMusteri,items:musteriler})),
+    React.createElement('div',{className:'form-row'},FG({label:'Cep No *'},React.createElement('input',{className:'form-control',value:f.mTel,onChange:e=>u('mTel',e.target.value)})),FG({label:'Teklif No'},React.createElement('input',{className:'form-control',value:f.teklifNo,onChange:e=>u('teklifNo',e.target.value),placeholder:'TKL-XXX'}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Ikincil Kisi'},React.createElement('input',{className:'form-control',value:f.mAd2,onChange:e=>u('mAd2',e.target.value)})),FG({label:'Ikincil Tel'},React.createElement('input',{className:'form-control',value:f.mTel2,onChange:e=>u('mTel2',e.target.value)}))),
+    FG({label:'Adres'},React.createElement('input',{className:'form-control',value:f.mAdres,onChange:e=>u('mAdres',e.target.value)})),
+    React.createElement('div',{className:'divider'}),
+    React.createElement('div',{className:'sec-title'},'Urun Bilgileri'),
+    React.createElement('div',{className:'form-row'},FG({label:'Urun Adi *'},React.createElement('input',{className:'form-control',value:f.urun,onChange:e=>u('urun',e.target.value)})),FG({label:'Kategori'},React.createElement('select',{className:'form-control',value:f.kat,onChange:e=>u('kat',e.target.value)},KATEGORILER.map(k=>React.createElement('option',{key:k},k))))),
+    React.createElement('div',{className:'form-row-3'},FG({label:'Kumas Kodu'},React.createElement('input',{className:'form-control',value:f.kumasKod,onChange:e=>u('kumasKod',e.target.value),placeholder:'KS-XXXX'})),FG({label:'Renk/Model'},React.createElement('input',{className:'form-control',value:f.renk,onChange:e=>u('renk',e.target.value)})),FG({label:'Fiyat (TL)'},React.createElement('input',{className:'form-control',type:'number',value:f.fiyat,onChange:e=>u('fiyat',e.target.value)}))),
+    React.createElement('div',{className:'form-row-3'},FG({label:'Magaza'},React.createElement('select',{className:'form-control',value:f.magaza,onChange:e=>u('magaza',e.target.value)},MAGAZALAR.map(m=>React.createElement('option',{key:m},m)))),FG({label:'Personel'},React.createElement('select',{className:'form-control',value:f.personel,onChange:e=>u('personel',e.target.value)},su.map(x=>React.createElement('option',{key:x.id,value:x.id},x.name)))),FG({label:'Durum'},React.createElement('select',{className:'form-control',value:f.durum,onChange:e=>u('durum',e.target.value)},DURUMLAR.filter(d=>d!=='Iptal').map(d=>React.createElement('option',{key:d},d))))),
+    React.createElement('div',{className:'form-row-3'},FG({label:'Siparis Tarihi'},React.createElement('input',{className:'form-control',type:'date',value:f.sipTarih,onChange:e=>u('sipTarih',e.target.value)})),FG({label:'Beklenen Teslim'},React.createElement('input',{className:'form-control',type:'date',value:f.bekTeslim,onChange:e=>u('bekTeslim',e.target.value)})),FG({label:'Fasoncu'},React.createElement('select',{className:'form-control',value:f.fason,onChange:e=>u('fason',e.target.value)},React.createElement('option',{value:''},'— Seciniz —'),FASONCU.map(x=>React.createElement('option',{key:x},x))))),
+    FG({label:'Notlar'},React.createElement('textarea',{className:'form-control',value:f.notlar,onChange:e=>u('notlar',e.target.value)})),
+    React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8}},React.createElement('input',{type:'checkbox',id:'tscb',checked:f.tesbih,onChange:e=>u('tesbih',e.target.checked)}),React.createElement('label',{htmlFor:'tscb',style:{fontSize:13,cursor:'pointer'}},'Bu urun tesbir uredinununden satildi'))
+  );
+}
+
+/* ── IPTAL MODAL ── */
+function IptalModal({open,onClose,onConfirm}){
+  const [s,setS]=useState('');
+  function go(){if(!s.trim()){alert('Iptal sebebi girin');return;}onConfirm(s);setS('');}
+  return React.createElement(Modal,{open,title:'Siparis Iptal',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Geri'),React.createElement('button',{className:'btn btn-danger',onClick:go},'Iptal Et'))},
+    React.createElement('div',{className:'alert alert-warning'},'Bu islem geri alinamaz.'),
+    FG({label:'Iptal Sebebi *'},React.createElement('textarea',{className:'form-control',value:s,onChange:e=>setS(e.target.value),placeholder:'Musteri vazgecti / Stok yok...'}))
+  );
+}
+
+/* ── MUSTERI DETAY MODAL ── */
+function MusteriDetay({open,onClose,musteri,siparisler,garantiler}){
+  if(!musteri)return null;
+  var ms=(siparisler||[]).filter(s=>s.mAd===musteri.ad||s.mId===musteri.id);
+  var gs=(garantiler||[]).filter(g=>g.mAd===musteri.ad);
+  var ciro=ms.filter(s=>s.durum==='Teslim Edildi').reduce((a,s)=>a+Number(s.fiyat||0),0);
+  return React.createElement(Modal,{open,title:'👤 '+musteri.ad,onClose,lg:true,footer:React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Kapat')},
+    React.createElement('div',{style:{display:'flex',gap:16,marginBottom:16,flexWrap:'wrap'}},
+      React.createElement('div',{className:'stat-card',style:{flex:1}},React.createElement('div',{className:'stat-label'},'Toplam'),React.createElement('div',{className:'stat-value'},ms.length)),
+      React.createElement('div',{className:'stat-card',style:{flex:1}},React.createElement('div',{className:'stat-label'},'Teslim'),React.createElement('div',{className:'stat-value'},ms.filter(s=>s.durum==='Teslim Edildi').length)),
+      React.createElement('div',{className:'stat-card',style:{flex:1}},React.createElement('div',{className:'stat-label'},'Ciro'),React.createElement('div',{className:'stat-value',style:{fontSize:18}},Utils.fmtMoney(ciro)))
+    ),
+    React.createElement('div',{style:{fontSize:13,color:'var(--text2)',marginBottom:12,display:'flex',gap:16,flexWrap:'wrap'}},
+      React.createElement('span',null,'📞 '+(musteri.tel||'—')),
+      musteri.tel2&&React.createElement('span',null,'📞 '+musteri.tel2+(musteri.ad2?' ('+musteri.ad2+')':'')),
+      musteri.teklifNo&&React.createElement('span',null,'📄 '+musteri.teklifNo),
+      React.createElement('span',null,'📍 '+(musteri.adres||'—'))
+    ),
+    React.createElement('div',{className:'divider'}),
+    React.createElement('div',{style:{fontFamily:"'DM Serif Display',serif",fontSize:15,marginBottom:10}},'Siparis Gecmisi'),
+    ms.length===0?React.createElement(Empty,{icon:'📦',text:'Siparis yok'}):
+    React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+      React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Urun'),React.createElement('th',null,'Tarih'),React.createElement('th',null,'Fiyat'),React.createElement('th',null,'Durum'))),
+      React.createElement('tbody',null,ms.map(s=>React.createElement('tr',{key:s.id},
+        React.createElement('td',null,React.createElement('strong',null,s.urun),React.createElement('br',null),React.createElement('span',{className:'text-xs text-muted'},s.kat+' · '+s.magaza)),
+        React.createElement('td',null,Utils.fmtDate(s.sipTarih)),
+        React.createElement('td',null,Utils.fmtMoney(s.fiyat)),
+        React.createElement('td',null,React.createElement(SBadge,{d:s.durum}))
+      )))
+    )),
+    gs.length>0&&React.createElement(React.Fragment,null,
+      React.createElement('div',{className:'divider'}),
+      React.createElement('div',{style:{fontFamily:"'DM Serif Display',serif",fontSize:15,marginBottom:10}},'Garanti / Servis'),
+      gs.map(g=>React.createElement('div',{key:g.id,className:'alert alert-info',style:{marginBottom:8}},'🔧 '+g.urun+' — '+g.aciklama))
+    )
+  );
+}
+
+/* ── GARANTI FORM ── */
+function GarantiForm({open,onClose,onSave,mAd,urun}){
+  const [f,setF]=useState({mAd:mAd||'',urun:urun||'',tip:'Ariza',aciklama:'',durum:'Acik',tarih:Utils.today()});
+  const u=(k,v)=>setF(p=>({...p,[k]:v}));
+  useEffect(()=>{setF(p=>({...p,mAd:mAd||'',urun:urun||''}));},[mAd,urun,open]);
+  function go(){if(!f.mAd||!f.aciklama){alert('Musteri ve aciklama zorunlu');return;}onSave(f);}
+  return React.createElement(Modal,{open,title:'🔧 Garanti / Servis',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-primary',onClick:go},'Kaydet'))},
+    React.createElement('div',{className:'form-row'},FG({label:'Musteri *'},React.createElement('input',{className:'form-control',value:f.mAd,onChange:e=>u('mAd',e.target.value)})),FG({label:'Urun'},React.createElement('input',{className:'form-control',value:f.urun,onChange:e=>u('urun',e.target.value)}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Tip'},React.createElement('select',{className:'form-control',value:f.tip,onChange:e=>u('tip',e.target.value)},['Ariza','Sikayet','Servis','Garanti Degisim','Diger'].map(t=>React.createElement('option',{key:t},t)))),FG({label:'Tarih'},React.createElement('input',{className:'form-control',type:'date',value:f.tarih,onChange:e=>u('tarih',e.target.value)}))),
+    FG({label:'Aciklama *'},React.createElement('textarea',{className:'form-control',value:f.aciklama,onChange:e=>u('aciklama',e.target.value)}))
+  );
+}
+
+/* ── KUMAS FORM ── */
+function KumasForm({open,onClose,onSave,item,musteriler}){
+  var i=item||{};
+  const [f,setF]=useState({mAd:i.mAd||'',sipTarih:i.sipTarih||Utils.today(),firma:i.firma||'',kumasKod:i.kumasKod||'',metraj:i.metraj||'',durum:i.durum||KUMAS_DURUMLAR[0]});
+  const u=(k,v)=>setF(p=>({...p,[k]:v}));
+  useEffect(()=>{var i2=item||{};setF({mAd:i2.mAd||'',sipTarih:i2.sipTarih||Utils.today(),firma:i2.firma||'',kumasKod:i2.kumasKod||'',metraj:i2.metraj||'',durum:i2.durum||KUMAS_DURUMLAR[0]});},[item,open]);
+  function go(){if(!f.mAd||!f.kumasKod){alert('Musteri adi ve kumas kodu zorunlu');return;}onSave(f,item);}
+  return React.createElement(Modal,{open,title:item?'Kumas Duzenle':'+ Yeni Kumas Takip',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-primary',onClick:go},'Kaydet'))},
+    React.createElement('div',{className:'form-row'},FG({label:'Musteri Adi *'},React.createElement(AcInput,{value:f.mAd,onChange:v=>u('mAd',v),onSelect:m=>u('mAd',m.ad),items:musteriler})),FG({label:'Siparis Tarihi'},React.createElement('input',{className:'form-control',type:'date',value:f.sipTarih,onChange:e=>u('sipTarih',e.target.value)}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Firma Adi'},React.createElement('input',{className:'form-control',value:f.firma,onChange:e=>u('firma',e.target.value),placeholder:'Kumas firmasi'})),FG({label:'Kumas Kodu *'},React.createElement('input',{className:'form-control',value:f.kumasKod,onChange:e=>u('kumasKod',e.target.value),placeholder:'KS-XXXX-RNK'}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Metraj (m)'},React.createElement('input',{className:'form-control',type:'number',value:f.metraj,onChange:e=>u('metraj',e.target.value)})),FG({label:'Durum'},React.createElement('select',{className:'form-control',value:f.durum,onChange:e=>u('durum',e.target.value)},KUMAS_DURUMLAR.map(d=>React.createElement('option',{key:d},d)))))
+  );
+}
+
+/* ── FASON FORM ── */
+function FasonForm({open,onClose,onSave,item,musteriler}){
+  var i=item||{};
+  const [f,setF]=useState({mAd:i.mAd||'',sipTarih:i.sipTarih||Utils.today(),firma:i.firma||'',urunler:i.urunler||'',detay:i.detay||'',durum:i.durum||FASON_DURUMLAR[0]});
+  const u=(k,v)=>setF(p=>({...p,[k]:v}));
+  useEffect(()=>{var i2=item||{};setF({mAd:i2.mAd||'',sipTarih:i2.sipTarih||Utils.today(),firma:i2.firma||'',urunler:i2.urunler||'',detay:i2.detay||'',durum:i2.durum||FASON_DURUMLAR[0]});},[item,open]);
+  function go(){if(!f.mAd||!f.firma){alert('Musteri adi ve firma zorunlu');return;}onSave(f,item);}
+  return React.createElement(Modal,{open,title:item?'Fason Duzenle':'+ Yeni Fason Siparis',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-primary',onClick:go},'Kaydet'))},
+    React.createElement('div',{className:'form-row'},FG({label:'Musteri Adi *'},React.createElement(AcInput,{value:f.mAd,onChange:v=>u('mAd',v),onSelect:m=>u('mAd',m.ad),items:musteriler})),FG({label:'Siparis Tarihi'},React.createElement('input',{className:'form-control',type:'date',value:f.sipTarih,onChange:e=>u('sipTarih',e.target.value)}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Firma Adi *'},React.createElement('select',{className:'form-control',value:f.firma,onChange:e=>u('firma',e.target.value)},React.createElement('option',{value:''},'— Seciniz —'),FASONCU.map(x=>React.createElement('option',{key:x},x)))),FG({label:'Durum'},React.createElement('select',{className:'form-control',value:f.durum,onChange:e=>u('durum',e.target.value)},FASON_DURUMLAR.map(d=>React.createElement('option',{key:d},d))))),
+    FG({label:'Siparis Verilen Urunler'},React.createElement('input',{className:'form-control',value:f.urunler,onChange:e=>u('urunler',e.target.value),placeholder:'Koltuk, masa, vb.'})),
+    FG({label:'Detay / Not'},React.createElement('textarea',{className:'form-control',value:f.detay,onChange:e=>u('detay',e.target.value),placeholder:'Ozel olcu, renk, teknik detay...'}))
+  );
+}
+
+/* ── SEVKIYAT ENTRY FORM ── */
+function SevkForm({open,onClose,onSave,item,tarih,musteriler}){
+  var i=item||{};
+  const [f,setF]=useState({mAd:i.mAd||'',kesin:i.kesin!==false,ilce:i.ilce||'',urunler:i.urunler||'',not:i.not||'',tarih:tarih||i.tarih||Utils.today(),tip:i.tip||'Teslimat'});
+  const u=(k,v)=>setF(p=>({...p,[k]:v}));
+  useEffect(()=>{var i2=item||{};setF({mAd:i2.mAd||'',kesin:i2.kesin!==false,ilce:i2.ilce||'',urunler:i2.urunler||'',not:i2.not||'',tarih:tarih||i2.tarih||Utils.today(),tip:i2.tip||'Teslimat'});},[item,open,tarih]);
+  function go(){if(!f.mAd){alert('Musteri adi zorunlu');return;}onSave({...f,id:item?item.id:Store.genId()});}
+  return React.createElement(Modal,{open,title:item?'Sevkiyat Duzenle':'+ Yeni Sevkiyat',onClose,footer:React.createElement(React.Fragment,null,React.createElement('button',{className:'btn btn-outline',onClick:onClose},'Iptal'),React.createElement('button',{className:'btn btn-primary',onClick:go},'Kaydet'))},
+    React.createElement('div',{className:'form-row'},FG({label:'Musteri Adi *'},React.createElement(AcInput,{value:f.mAd,onChange:v=>u('mAd',v),onSelect:m=>u('mAd',m.ad),items:musteriler})),FG({label:'Ilce'},React.createElement('input',{className:'form-control',value:f.ilce,onChange:e=>u('ilce',e.target.value),placeholder:'Kadikoy, Uskudar...'}))),
+    React.createElement('div',{className:'form-row'},FG({label:'Tarih'},React.createElement('input',{className:'form-control',type:'date',value:f.tarih,onChange:e=>u('tarih',e.target.value)})),FG({label:'Tip'},React.createElement('select',{className:'form-control',value:f.tip,onChange:e=>u('tip',e.target.value)},['Teslimat','Servis','Montaj','Olcu Alma','Kumas Alma','Diger'].map(t=>React.createElement('option',{key:t},t))))),
+    FG({label:'Urunler / Islem'},React.createElement('textarea',{className:'form-control',value:f.urunler,onChange:e=>u('urunler',e.target.value),placeholder:'Teslim edilecek urunler...'})),
+    FG({label:'Ozel Not (kirmizi gosterilir)'},React.createElement('input',{className:'form-control',value:f.not,onChange:e=>u('not',e.target.value),placeholder:'SAAT 11 DEN SONRA, SABAH ILK SEVKIYAT vb.'})),
+    React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8}},React.createElement('input',{type:'checkbox',id:'kscb',checked:f.kesin,onChange:e=>u('kesin',e.target.checked)}),React.createElement('label',{htmlFor:'kscb',style:{fontSize:13,cursor:'pointer',fontWeight:600,color:'var(--red)'}},'KESIN'))
+  );
+}
+
+/* ═══════ PAGES ═══════ */
+
+function SiparislerPage({siparisler,garantiler,musteriler,currentUser,onAdd,onUpdate,onGaranti,showToast}){
+  const [q,setQ]=useState('');
+  const [dF,setDF]=useState('Tumu');
+  const [mF,setMF]=useState('Tumu');
+  const [formOpen,setFO]=useState(false);
+  const [editS,setES]=useState(null);
+  const [iptalOpen,setIO]=useState(false);
+  const [iptalId,setII]=useState(null);
+  const [detayOpen,setDO]=useState(false);
+  const [selM,setSM]=useState(null);
+  var all=siparisler||[];
+  var filtered=all.filter(s=>{
+    var sq=q.toLowerCase();
+    var mq=!sq||s.mAd.toLowerCase().includes(sq)||s.urun.toLowerCase().includes(sq)||(s.kumasKod||'').toLowerCase().includes(sq)||(s.teklifNo||'').toLowerCase().includes(sq);
+    var dd=dF==='Tumu'||s.durum===dF;
+    var dm=mF==='Tumu'||s.magaza===mF;
+    var rk=currentUser==='turker'||currentUser==='murat'||s.personel===currentUser;
+    return mq&&dd&&dm&&rk;
+  });
+  var gecN=all.filter(s=>Utils.isOverdue(s.bekTeslim,s.durum)).length;
+  function saveSip(form){if(editS){onUpdate(editS.id,form);showToast('Guncellendi','success');}else{onAdd({...form,id:Store.genId()});}setFO(false);setES(null);}
+  function doIptal(seb){onUpdate(iptalId,{durum:'Iptal',iptalSebep:seb});setIO(false);setII(null);showToast('Iptal edildi','error');}
+  function openDet(s){var m=(musteriler||[]).find(x=>x.id===s.mId)||{ad:s.mAd,tel:s.mTel,tel2:s.mTel2,ad2:s.mAd2,adres:s.mAdres,teklifNo:s.teklifNo};setSM(m);setDO(true);}
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},
+      React.createElement('div',null,React.createElement('h2',null,'Siparisler'),React.createElement('p',{className:'text-muted text-sm'},filtered.length+' siparis')),
+      React.createElement('div',{style:{display:'flex',gap:8,alignItems:'center'}},
+        gecN>0&&React.createElement('div',{className:'alert alert-danger',style:{margin:0,padding:'6px 12px'}},'⚠ '+gecN+' gecikme'),
+        React.createElement('button',{className:'btn btn-primary',onClick:()=>{setES(null);setFO(true);}},'+ Yeni Siparis')
+      )
+    ),
+    React.createElement('div',{className:'card',style:{marginBottom:16}},
+      React.createElement('div',{style:{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center'}},
+        React.createElement('input',{className:'form-control',style:{flex:1,minWidth:200},placeholder:'Musteri, urun, kumas kodu, teklif no...',value:q,onChange:e=>setQ(e.target.value)}),
+        React.createElement('select',{className:'form-control',style:{width:'auto'},value:dF,onChange:e=>setDF(e.target.value)},['Tumu',...DURUMLAR].map(d=>React.createElement('option',{key:d},d))),
+        React.createElement('select',{className:'form-control',style:{width:'auto'},value:mF,onChange:e=>setMF(e.target.value)},['Tumu',...MAGAZALAR].map(d=>React.createElement('option',{key:d},d)))
+      )
+    ),
+    React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'table-wrap'},
+        React.createElement('table',null,
+          React.createElement('thead',null,React.createElement('tr',null,
+            React.createElement('th',null,'Musteri'),React.createElement('th',null,'Teklif No'),React.createElement('th',null,'Urun'),React.createElement('th',null,'Kumas'),React.createElement('th',null,'Magaza'),React.createElement('th',null,'Personel'),React.createElement('th',null,'Teslim'),React.createElement('th',null,'Fiyat'),React.createElement('th',null,'Durum'),React.createElement('th',null,'')
+          )),
+          React.createElement('tbody',null,
+            filtered.length===0?React.createElement('tr',null,React.createElement('td',{colSpan:10,style:{textAlign:'center',padding:32,color:'var(--text3)'}},'Sonuc bulunamadi')):
+            filtered.map(s=>{
+              var ov=Utils.isOverdue(s.bekTeslim,s.durum);
+              return React.createElement('tr',{key:s.id,style:ov?{background:'var(--red-light)'}:{}},
+                React.createElement('td',null,React.createElement('span',{className:'clink',onClick:()=>openDet(s)},React.createElement('strong',null,s.mAd)),s.mAd2&&React.createElement('div',{className:'text-xs text-muted'},s.mAd2),React.createElement('div',{className:'text-xs text-muted'},s.mTel)),
+                React.createElement('td',null,s.teklifNo?React.createElement('span',{className:'td-mono'},s.teklifNo):React.createElement('span',{className:'text-muted'},'—')),
+                React.createElement('td',null,React.createElement('strong',null,s.urun),React.createElement('br',null),React.createElement('span',{className:'text-xs text-muted'},s.kat)),
+                React.createElement('td',null,s.kumasKod?React.createElement('span',{className:'td-mono'},s.kumasKod):React.createElement('span',{className:'text-muted'},'—')),
+                React.createElement('td',null,React.createElement('span',{className:'badge badge-grey'},s.magaza)),
+                React.createElement('td',null,React.createElement(UBadge,{uid:s.personel})),
+                React.createElement('td',null,Utils.fmtDate(s.bekTeslim),ov&&React.createElement('span',{className:'badge badge-red',style:{marginLeft:6}},'⚠ GECIKTI')),
+                React.createElement('td',null,React.createElement('strong',null,Utils.fmtMoney(s.fiyat))),
+                React.createElement('td',null,
+                  React.createElement(SBadge,{d:s.durum}),
+                  s.durum==='Depoda'&&s.mTel&&React.createElement('a',{href:Utils.waLink(s.mTel,'Sayin '+s.mAd+', siparisiniiz ('+s.urun+') depomuzda hazir. Botoso Mobilya.'),target:'_blank',rel:'noreferrer',style:{display:'block',marginTop:4,fontSize:11,color:'#25D366'}},'📱 WA Bildirim')
+                ),
+                React.createElement('td',null,
+                  React.createElement('div',{style:{display:'flex',gap:4}},
+                    React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setES(s);setFO(true);},title:'Duzenle'},'✏️'),
+                    s.durum!=='Iptal'&&s.durum!=='Teslim Edildi'&&React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setII(s.id);setIO(true);},style:{color:'var(--red)'}},'✕'),
+                    React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>onGaranti(s),title:'Servis'},'🔧')
+                  )
+                )
+              );
+            })
+          )
+        )
+      )
+    ),
+    React.createElement(SiparisForm,{open:formOpen,item:editS,currentUser,musteriler,onClose:()=>{setFO(false);setES(null);},onSave:saveSip}),
+    React.createElement(IptalModal,{open:iptalOpen,onClose:()=>{setIO(false);setII(null);},onConfirm:doIptal}),
+    React.createElement(MusteriDetay,{open:detayOpen,musteri:selM,siparisler,garantiler,onClose:()=>setDO(false)})
+  );
+}
+
+function MusterilerPage({musteriler,siparisler,garantiler,onAdd,onUpdate,showToast}){
+  const [q,setQ]=useState('');
+  const [formOpen,setFO]=useState(false);
+  const [editM,setEM]=useState(null);
+  const [detayOpen,setDO]=useState(false);
+  const [selM,setSM]=useState(null);
+  var list=(musteriler||[]).filter(m=>{var sq=q.toLowerCase();return!sq||m.ad.toLowerCase().includes(sq)||(m.tel||'').includes(sq)||(m.teklifNo||'').toLowerCase().includes(sq);});
+  function save(form){if(editM){onUpdate(editM.id,form);showToast('Guncellendi','success');}else{onAdd({...form,id:Store.genId()});showToast('Musteri eklendi','success');}setFO(false);setEM(null);}
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},
+      React.createElement('h2',null,'Musteriler'),
+      React.createElement('div',{style:{display:'flex',gap:8}},
+        React.createElement('input',{className:'form-control',placeholder:'Ad, telefon, teklif no...',value:q,onChange:e=>setQ(e.target.value),style:{width:220}}),
+        React.createElement('button',{className:'btn btn-primary',onClick:()=>{setEM(null);setFO(true);}},'+ Yeni Musteri')
+      )
+    ),
+    React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'table-wrap'},
+        React.createElement('table',null,
+          React.createElement('thead',null,React.createElement('tr',null,
+            React.createElement('th',null,'Musteri'),React.createElement('th',null,'Telefon'),React.createElement('th',null,'Ikincil Kisi'),React.createElement('th',null,'Teklif No'),React.createElement('th',null,'Siparis'),React.createElement('th',null,'Ciro'),React.createElement('th',null,'')
+          )),
+          React.createElement('tbody',null,
+            list.length===0?React.createElement('tr',null,React.createElement('td',{colSpan:7,style:{textAlign:'center',padding:32,color:'var(--text3)'}},'Musteri bulunamadi')):
+            list.map(m=>{
+              var ms=(siparisler||[]).filter(s=>s.mAd===m.ad||s.mId===m.id);
+              var ciro=ms.filter(s=>s.durum==='Teslim Edildi').reduce((a,s)=>a+Number(s.fiyat||0),0);
+              return React.createElement('tr',{key:m.id},
+                React.createElement('td',null,React.createElement('span',{className:'clink',onClick:()=>{setSM(m);setDO(true);}},React.createElement('strong',null,m.ad)),React.createElement('div',{className:'text-xs text-muted'},m.adres||'—')),
+                React.createElement('td',null,m.tel||'—'),
+                React.createElement('td',null,m.ad2?React.createElement('span',null,m.ad2,React.createElement('br',null),React.createElement('span',{className:'text-xs text-muted'},m.tel2)):React.createElement('span',{className:'text-muted'},'—')),
+                React.createElement('td',null,m.teklifNo?React.createElement('span',{className:'td-mono'},m.teklifNo):React.createElement('span',{className:'text-muted'},'—')),
+                React.createElement('td',null,React.createElement('span',{className:'badge badge-blue'},ms.length)),
+                React.createElement('td',null,React.createElement('strong',null,Utils.fmtMoney(ciro))),
+                React.createElement('td',null,React.createElement('div',{style:{display:'flex',gap:4}},React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setSM(m);setDO(true);}},'📋'),React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setEM(m);setFO(true);}},'✏️')))
+              );
+            })
+          )
+        )
+      )
+    ),
+    React.createElement(MusteriForm,{open:formOpen,item:editM,onClose:()=>{setFO(false);setEM(null);},onSave:save}),
+    React.createElement(MusteriDetay,{open:detayOpen,musteri:selM,siparisler,garantiler,onClose:()=>setDO(false)})
+  );
+}
+
+function KumasPage({kumaslar,musteriler,onAdd,onUpdate,showToast}){
+  const [q,setQ]=useState('');
+  const [formOpen,setFO]=useState(false);
+  const [editItem,setEI]=useState(null);
+  var filtered=(kumaslar||[]).filter(k=>{var sq=q.toLowerCase();return!sq||k.mAd.toLowerCase().includes(sq)||(k.kumasKod||'').toLowerCase().includes(sq)||(k.firma||'').toLowerCase().includes(sq);});
+  function save(form,ex){if(ex){onUpdate(ex.id,{...form,guncelleme:Utils.today()});showToast('Guncellendi','success');}else{onAdd({...form,id:Store.genId(),guncelleme:Utils.today()});showToast('Eklendi','success');}setFO(false);setEI(null);}
+  function durumChange(id,d){onUpdate(id,{durum:d,guncelleme:Utils.today()});showToast('Durum guncellendi','success');}
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},React.createElement('h2',null,'Kumas Takip'),React.createElement('button',{className:'btn btn-primary',onClick:()=>{setEI(null);setFO(true);}},'+ Yeni Kayit')),
+    React.createElement('div',{className:'card',style:{marginBottom:16}},React.createElement('input',{className:'form-control',placeholder:'Musteri, kumas kodu, firma...',value:q,onChange:e=>setQ(e.target.value)})),
+    React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'table-wrap'},
+        React.createElement('table',null,
+          React.createElement('thead',null,React.createElement('tr',null,
+            React.createElement('th',null,'Musteri Adi'),React.createElement('th',null,'Siparis Tarihi'),React.createElement('th',null,'Firma Adi'),React.createElement('th',null,'Kumas Kodu'),React.createElement('th',null,'Metraj'),React.createElement('th',null,'Durum'),React.createElement('th',null,'Son Guncelleme'),React.createElement('th',null,'')
+          )),
+          React.createElement('tbody',null,
+            filtered.length===0?React.createElement('tr',null,React.createElement('td',{colSpan:8,style:{textAlign:'center',padding:32,color:'var(--text3)'}},'Kayit bulunamadi')):
+            filtered.map(k=>React.createElement('tr',{key:k.id},
+              React.createElement('td',null,React.createElement('strong',null,k.mAd)),
+              React.createElement('td',null,Utils.fmtDate(k.sipTarih)),
+              React.createElement('td',null,k.firma||'—'),
+              React.createElement('td',null,React.createElement('span',{className:'td-mono'},k.kumasKod)),
+              React.createElement('td',null,k.metraj?(k.metraj+' m'):'—'),
+              React.createElement('td',null,React.createElement('select',{className:'form-control',style:{width:'auto',fontSize:12,padding:'4px 8px'},value:k.durum,onChange:e=>durumChange(k.id,e.target.value)},KUMAS_DURUMLAR.map(d=>React.createElement('option',{key:d},d)))),
+              React.createElement('td',null,Utils.fmtDate(k.guncelleme)),
+              React.createElement('td',null,React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setEI(k);setFO(true);}},'✏️'))
+            ))
+          )
+        )
+      )
+    ),
+    React.createElement(KumasForm,{open:formOpen,item:editItem,musteriler,onClose:()=>{setFO(false);setEI(null);},onSave:save})
+  );
+}
+
+function FasonPage({fasonlar,musteriler,onAdd,onUpdate,showToast}){
+  const [q,setQ]=useState('');
+  const [formOpen,setFO]=useState(false);
+  const [editItem,setEI]=useState(null);
+  var filtered=(fasonlar||[]).filter(f=>{var sq=q.toLowerCase();return!sq||f.mAd.toLowerCase().includes(sq)||(f.firma||'').toLowerCase().includes(sq)||(f.urunler||'').toLowerCase().includes(sq);});
+  function save(form,ex){if(ex){onUpdate(ex.id,{...form,guncelleme:Utils.today()});showToast('Guncellendi','success');}else{onAdd({...form,id:Store.genId(),guncelleme:Utils.today()});showToast('Eklendi','success');}setFO(false);setEI(null);}
+  function durumChange(id,d){onUpdate(id,{durum:d,guncelleme:Utils.today()});showToast('Durum guncellendi','success');}
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},React.createElement('h2',null,'Mobilya / Fason Takip'),React.createElement('button',{className:'btn btn-primary',onClick:()=>{setEI(null);setFO(true);}},'+ Yeni Fason Siparis')),
+    React.createElement('div',{className:'card',style:{marginBottom:16}},React.createElement('input',{className:'form-control',placeholder:'Musteri, firma, urun...',value:q,onChange:e=>setQ(e.target.value)})),
+    React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'table-wrap'},
+        React.createElement('table',null,
+          React.createElement('thead',null,React.createElement('tr',null,
+            React.createElement('th',null,'Musteri Adi'),React.createElement('th',null,'Siparis Tarihi'),React.createElement('th',null,'Firma Adi'),React.createElement('th',null,'Siparis Verilen Urunler'),React.createElement('th',null,'Detay'),React.createElement('th',null,'Durum'),React.createElement('th',null,'Son Guncelleme'),React.createElement('th',null,'')
+          )),
+          React.createElement('tbody',null,
+            filtered.length===0?React.createElement('tr',null,React.createElement('td',{colSpan:8,style:{textAlign:'center',padding:32,color:'var(--text3)'}},'Kayit bulunamadi')):
+            filtered.map(f=>React.createElement('tr',{key:f.id},
+              React.createElement('td',null,React.createElement('strong',null,f.mAd)),
+              React.createElement('td',null,Utils.fmtDate(f.sipTarih)),
+              React.createElement('td',null,React.createElement('strong',null,f.firma||'—')),
+              React.createElement('td',null,f.urunler||'—'),
+              React.createElement('td',null,f.detay?React.createElement('span',{style:{fontSize:12,color:'var(--text2)'}},f.detay):React.createElement('span',{className:'text-muted'},'—')),
+              React.createElement('td',null,React.createElement('select',{className:'form-control',style:{width:'auto',fontSize:12,padding:'4px 8px'},value:f.durum,onChange:e=>durumChange(f.id,e.target.value)},FASON_DURUMLAR.map(d=>React.createElement('option',{key:d},d)))),
+              React.createElement('td',null,Utils.fmtDate(f.guncelleme)),
+              React.createElement('td',null,React.createElement('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setEI(f);setFO(true);}},'✏️'))
+            ))
+          )
+        )
+      )
+    ),
+    React.createElement(FasonForm,{open:formOpen,item:editItem,musteriler,onClose:()=>{setFO(false);setEI(null);},onSave:save})
+  );
+}
+
+function TeslimatPage({siparisler,sevkiyatlar,musteriler,currentUser,onSipUpdate,onSevAdd,onSevUpdate,showToast}){
+  const [weekOff,setWO]=useState(0);
+  const [sevkModal,setSM]=useState(false);
+  const [editSev,setES]=useState(null);
+  const [defTarih,setDT]=useState(Utils.today());
+  const [activeTab,setAT]=useState('program');
+  var wDates=Utils.weekDates(weekOff);
+  function saveSev(entry){var ex=(sevkiyatlar||[]).find(s=>s.id===entry.id);if(ex){onSevUpdate(entry.id,entry);}else{onSevAdd(entry);}setSM(false);setES(null);showToast('Sevkiyat kaydedildi','success');}
+  function openAdd(tarih){setDT(tarih||Utils.today());setES(null);setSM(true);}
+  function getDayEntries(date){var ds=date.toISOString().slice(0,10);return(sevkiyatlar||[]).filter(s=>s.tarih===ds);}
+  var teslimatlar=(siparisler||[]).filter(s=>s.durum==='Teslimatta'||s.durum==='Depoda');
+  function chDur(id,d){onSipUpdate(id,{durum:d});showToast('Durum: '+d,'success');}
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},
+      React.createElement('h2',null,'Teslimat & Sevkiyat'),
+      React.createElement('button',{className:'btn btn-primary',onClick:()=>openAdd(Utils.today())},'+ Yeni Sevkiyat')
+    ),
+    React.createElement('div',{className:'tabs'},
+      React.createElement('div',{className:'tab'+(activeTab==='program'?' active':''),onClick:()=>setAT('program')},'📅 Sevkiyat Programi'),
+      React.createElement('div',{className:'tab'+(activeTab==='aktif'?' active':''),onClick:()=>setAT('aktif')},'🚚 Aktif Teslimatlar ('+teslimatlar.length+')')
+    ),
+    activeTab==='program'&&React.createElement('div',null,
+      React.createElement('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}},
+        React.createElement('button',{className:'btn btn-outline btn-sm',onClick:()=>setWO(p=>p-1)},'← Onceki'),
+        React.createElement('span',{style:{fontWeight:600,fontSize:14}},wDates[0].toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' — '+wDates[6].toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})),
+        React.createElement('button',{className:'btn btn-outline btn-sm',onClick:()=>setWO(p=>p+1)},'Sonraki →')
+      ),
+      React.createElement('div',{className:'week-grid'},
+        wDates.map(function(date,idx){
+          var entries=getDayEntries(date);
+          var ds=date.toISOString().slice(0,10);
+          var isToday=ds===Utils.today();
+          return React.createElement('div',{key:ds,className:'week-cell',style:isToday?{background:'#fffdf9',borderLeft:'3px solid var(--accent)'}:{}},
+            React.createElement('div',{className:'wc-header'},
+              React.createElement('span',{className:'wc-date'},date.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'})),
+              React.createElement('span',{className:'wc-day'},GUNLER[idx])
+            ),
+            React.createElement('div',{className:'wc-body'},
+              entries.length===0&&React.createElement('div',{style:{color:'var(--text3)',fontSize:12,padding:'6px 0'}},'—'),
+              entries.map(function(e){
+                return React.createElement('div',{key:e.id,className:'we'},
+                  React.createElement('div',{className:'we-top'},
+                    React.createElement('span',{className:'we-name'},e.mAd),
+                    e.kesin&&React.createElement('span',{className:'we-kesin'},'KESIN'),
+                    e.ilce&&React.createElement('span',{className:'we-ilce'},e.ilce),
+                    React.createElement('span',{className:'badge badge-grey',style:{fontSize:10}},e.tip||'Teslimat'),
+                    React.createElement('button',{className:'btn btn-ghost btn-sm',style:{padding:'1px 5px',fontSize:11},onClick:()=>{setES(e);setSM(true);}},'✏️')
+                  ),
+                  e.urunler&&React.createElement('div',{className:'we-urun'},e.urunler),
+                  e.not&&React.createElement('div',{className:'we-not'},e.not)
+                );
+              })
+            ),
+            React.createElement('div',{className:'wc-add',onClick:()=>openAdd(ds)},'+ Ekle')
+          );
+        })
+      )
+    ),
+    activeTab==='aktif'&&React.createElement('div',null,
+      teslimatlar.length===0?React.createElement('div',{className:'card'},React.createElement(Empty,{icon:'🚚',text:'Bekleyen teslimat yok'})):
+      teslimatlar.map(function(s,i){
+        var ov=Utils.isOverdue(s.bekTeslim,s.durum);
+        return React.createElement('div',{key:s.id,className:'del-card',style:ov?{borderColor:'var(--red)',background:'var(--red-light)'}:{}},
+          React.createElement('div',{className:'del-num'},i+1),
+          React.createElement('div',{className:'del-info'},
+            React.createElement('div',{className:'del-cust'},s.mAd,ov&&React.createElement('span',{className:'badge badge-red',style:{marginLeft:8}},'⚠ GECIKTI')),
+            React.createElement('div',{className:'del-addr'},s.mAdres),
+            React.createElement('div',{style:{fontSize:12,marginTop:4,color:'var(--text2)'}},React.createElement('strong',null,s.urun),' · Beklenen: ',Utils.fmtDate(s.bekTeslim))
+          ),
+          React.createElement('div',{className:'del-actions'},
+            s.mAdres&&React.createElement('a',{href:'https://maps.google.com/?q='+encodeURIComponent(s.mAdres+', Istanbul'),target:'_blank',rel:'noreferrer',className:'btn btn-outline btn-sm'},'🗺'),
+            s.mTel&&React.createElement('a',{href:'tel:'+s.mTel,className:'btn btn-outline btn-sm'},'📞'),
+            s.durum==='Depoda'&&React.createElement('button',{className:'btn btn-accent btn-sm',onClick:()=>chDur(s.id,'Teslimatta')},'🚚 Yola Cik'),
+            s.durum==='Teslimatta'&&React.createElement('button',{className:'btn btn-green btn-sm',onClick:()=>chDur(s.id,'Teslim Edildi')},'✓ Teslim Edildi')
+          )
+        );
+      })
+    ),
+    React.createElement(SevkForm,{open:sevkModal,item:editSev,tarih:defTarih,musteriler,onClose:()=>{setSM(false);setES(null);},onSave:saveSev})
+  );
+}
+
+function GarantiPage({garantiler,onAdd,onUpdate,showToast}){
+  const [formOpen,setFO]=useState(false);
+  function save(form){onAdd({...form,id:Store.genId(),sipId:''});setFO(false);showToast('Kaydedildi','success');}
+  function kapat(id){onUpdate(id,{durum:'Kapatildi'});showToast('Kapatildi','success');}
+  var acik=(garantiler||[]).filter(g=>g.durum==='Acik');
+  var kapali=(garantiler||[]).filter(g=>g.durum!=='Acik');
+  function renderRow(g){
+    return React.createElement('tr',{key:g.id},
+      React.createElement('td',null,React.createElement('strong',null,g.mAd)),
+      React.createElement('td',null,g.urun),
+      React.createElement('td',null,React.createElement('span',{className:'badge badge-blue'},g.tip)),
+      React.createElement('td',null,g.aciklama),
+      React.createElement('td',null,Utils.fmtDate(g.tarih)),
+      React.createElement('td',null,React.createElement('span',{className:g.durum==='Acik'?'badge badge-red':'badge badge-green'},g.durum)),
+      React.createElement('td',null,g.durum==='Acik'&&React.createElement('button',{className:'btn btn-green btn-sm',onClick:()=>kapat(g.id)},'✓ Kapat'))
+    );
+  }
+  var thead=React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Musteri'),React.createElement('th',null,'Urun'),React.createElement('th',null,'Tip'),React.createElement('th',null,'Aciklama'),React.createElement('th',null,'Tarih'),React.createElement('th',null,'Durum'),React.createElement('th',null,'')));
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},React.createElement('h2',null,'Garanti & Servis'),React.createElement('button',{className:'btn btn-primary',onClick:()=>setFO(true)},'+ Yeni Kayit')),
+    acik.length>0&&React.createElement('div',{className:'alert alert-danger',style:{marginBottom:16}},'🔔 '+acik.length+' acik servis talebi'),
+    React.createElement('div',{className:'card',style:{marginBottom:16}},
+      React.createElement('div',{className:'card-header'},React.createElement('div',{className:'card-title'},'Acik Talepler ('+acik.length+')')),
+      React.createElement('div',{className:'table-wrap'},React.createElement('table',null,thead,React.createElement('tbody',null,acik.length===0?React.createElement('tr',null,React.createElement('td',{colSpan:7,style:{textAlign:'center',padding:24,color:'var(--text3)'}},'Acik talep yok')):acik.map(renderRow))))
+    ),
+    kapali.length>0&&React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'card-header'},React.createElement('div',{className:'card-title'},'Kapatilan ('+kapali.length+')')),
+      React.createElement('div',{className:'table-wrap'},React.createElement('table',null,thead,React.createElement('tbody',null,kapali.map(renderRow))))
+    ),
+    React.createElement(GarantiForm,{open:formOpen,onClose:()=>setFO(false),onSave:save})
+  );
+}
+
+function RaporlarPage({siparisler}){
+  const [tab,setTab]=useState('personel');
+  const cr1=useRef(null),cr2=useRef(null),ci1=useRef(null),ci2=useRef(null);
+  var all=siparisler||[];
+  var teslim=all.filter(s=>s.durum==='Teslim Edildi');
+  var topCiro=teslim.reduce((a,s)=>a+Number(s.fiyat||0),0);
+  var gecikmiS=all.filter(s=>Utils.isOverdue(s.bekTeslim,s.durum));
+  var iptalS=all.filter(s=>s.durum==='Iptal');
+  var tesbihS=all.filter(s=>s.tesbih);
+  var pStats={};
+  USERS.filter(u=>u.role!=='teslimat').forEach(u=>{var ks=teslim.filter(s=>s.personel===u.id);pStats[u.id]={name:u.name,sayi:ks.length,ciro:ks.reduce((a,s)=>a+Number(s.fiyat||0),0),color:u.color};});
+  var aylik={};
+  teslim.forEach(s=>{if(!s.sipTarih)return;var ay=s.sipTarih.slice(0,7);if(!aylik[ay])aylik[ay]={ciro:0,sayi:0};aylik[ay].ciro+=Number(s.fiyat||0);aylik[ay].sayi++;});
+  var aylar=Object.keys(aylik).sort();
+  var katStat={};
+  teslim.forEach(s=>{var k=s.kat||'Diger';if(!katStat[k])katStat[k]=0;katStat[k]+=Number(s.fiyat||0);});
+  var magStat={};
+  teslim.forEach(s=>{var m=s.magaza||'Diger';if(!magStat[m])magStat[m]={sayi:0,ciro:0};magStat[m].sayi++;magStat[m].ciro+=Number(s.fiyat||0);});
+  var tesbihHafta={};
+  tesbihS.forEach(s=>{if(!s.sipTarih)return;var d=new Date(s.sipTarih);var w=d.getFullYear()+'-H'+String(Math.ceil((d-new Date(d.getFullYear(),0,1))/604800000)).padStart(2,'0');if(!tesbihHafta[w])tesbihHafta[w]={sayi:0,ciro:0};tesbihHafta[w].sayi++;tesbihHafta[w].ciro+=Number(s.fiyat||0);});
+  useEffect(()=>{
+    if(tab!=='sezon'||!cr1.current)return;
+    if(ci1.current)ci1.current.destroy();
+    ci1.current=new Chart(cr1.current,{type:'bar',data:{labels:aylar,datasets:[{label:'Ciro',data:aylar.map(a=>aylik[a].ciro),backgroundColor:'rgba(200,168,130,0.7)',borderColor:'rgba(168,134,94,1)',borderWidth:2,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+    if(cr2.current){if(ci2.current)ci2.current.destroy();var cats=Object.keys(katStat);ci2.current=new Chart(cr2.current,{type:'doughnut',data:{labels:cats,datasets:[{data:cats.map(c=>katStat[c]),backgroundColor:['#c8a882','#4a7c5f','#2c5f8a','#6b4c8a','#d4823a','#888']}]},options:{responsive:true,maintainAspectRatio:false}});}
+    return()=>{if(ci1.current)ci1.current.destroy();if(ci2.current)ci2.current.destroy();};
+  },[tab,aylar.join(',')]);
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},React.createElement('h2',null,'Raporlar & Analizler')),
+    React.createElement('div',{className:'grid-4',style:{marginBottom:20}},
+      React.createElement('div',{className:'stat-card'},React.createElement('div',{className:'stat-label'},'Toplam Ciro'),React.createElement('div',{className:'stat-value',style:{fontSize:20}},Utils.fmtMoney(topCiro))),
+      React.createElement('div',{className:'stat-card'},React.createElement('div',{className:'stat-label'},'Teslim Edilen'),React.createElement('div',{className:'stat-value'},teslim.length)),
+      React.createElement('div',{className:'stat-card'},React.createElement('div',{className:'stat-label'},'Gecikti'),React.createElement('div',{className:'stat-value',style:{color:gecikmiS.length>0?'var(--red)':''}},gecikmiS.length)),
+      React.createElement('div',{className:'stat-card'},React.createElement('div',{className:'stat-label'},'Iptal'),React.createElement('div',{className:'stat-value'},iptalS.length))
+    ),
+    React.createElement('div',{className:'tabs'},
+      [['personel','👤 Personel'],['sezon','📈 Sezon/Urun'],['magaza','🏪 Magaza'],['tesbih','🏷 Teshir'],['gecikme','⚠ Gecikme'],['iptal','❌ Iptal']].map(([id,lbl])=>React.createElement('div',{key:id,className:'tab'+(tab===id?' active':''),onClick:()=>setTab(id)},lbl))
+    ),
+    tab==='personel'&&React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'card-title',style:{marginBottom:16}},'Personel Satis Performansi'),
+      React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+        React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Personel'),React.createElement('th',null,'Teslim'),React.createElement('th',null,'Ciro'),React.createElement('th',null,'Ort.'),React.createElement('th',null,'Pay'))),
+        React.createElement('tbody',null,Object.values(pStats).sort((a,b)=>b.ciro-a.ciro).map(p=>{
+          var pay=topCiro>0?Math.round(p.ciro/topCiro*100):0;
+          return React.createElement('tr',{key:p.name},
+            React.createElement('td',null,React.createElement('strong',null,p.name)),
+            React.createElement('td',null,p.sayi),
+            React.createElement('td',null,React.createElement('strong',null,Utils.fmtMoney(p.ciro))),
+            React.createElement('td',null,p.sayi>0?Utils.fmtMoney(Math.round(p.ciro/p.sayi)):'—'),
+            React.createElement('td',null,React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8}},React.createElement('div',{style:{width:90,height:7,background:'var(--border)',borderRadius:4,overflow:'hidden'}},React.createElement('div',{style:{width:pay+'%',height:'100%',background:p.color,borderRadius:4}})),React.createElement('span',{className:'text-sm'},pay+'%')))
+          );
+        }))
+      ))
+    ),
+    tab==='sezon'&&React.createElement('div',{className:'grid-2',style:{gap:16}},
+      React.createElement('div',{className:'card'},React.createElement('div',{className:'card-title',style:{marginBottom:12}},'Aylik Ciro'),React.createElement('div',{className:'chart-container'},React.createElement('canvas',{ref:cr1}))),
+      React.createElement('div',{className:'card'},React.createElement('div',{className:'card-title',style:{marginBottom:12}},'Kategori Dagilimi'),React.createElement('div',{className:'chart-container'},React.createElement('canvas',{ref:cr2})))
+    ),
+    tab==='magaza'&&React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'card-title',style:{marginBottom:16}},'Magaza Bazli'),
+      React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+        React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Magaza'),React.createElement('th',null,'Siparis'),React.createElement('th',null,'Ciro'))),
+        React.createElement('tbody',null,Object.entries(magStat).sort((a,b)=>b[1].ciro-a[1].ciro).map(([m,v])=>React.createElement('tr',{key:m},React.createElement('td',null,React.createElement('span',{className:'badge badge-grey'},m)),React.createElement('td',null,v.sayi),React.createElement('td',null,React.createElement('strong',null,Utils.fmtMoney(v.ciro))))))
+      ))
+    ),
+    tab==='tesbih'&&React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'card-title',style:{marginBottom:16}},'🏷 Tesbir Urunleri — Haftalik Rapor'),
+      Object.keys(tesbihHafta).length===0?React.createElement(Empty,{icon:'🏷',text:'Teshir satisi yok'}):
+      React.createElement(React.Fragment,null,
+        React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+          React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Hafta'),React.createElement('th',null,'Satis Adedi'),React.createElement('th',null,'Toplam Ciro'))),
+          React.createElement('tbody',null,Object.entries(tesbihHafta).sort().reverse().map(([h,v])=>React.createElement('tr',{key:h},React.createElement('td',null,h),React.createElement('td',null,v.sayi),React.createElement('td',null,Utils.fmtMoney(v.ciro)))))
+        )),
+        React.createElement('div',{className:'divider'}),
+        React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+          React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Musteri'),React.createElement('th',null,'Urun'),React.createElement('th',null,'Tarih'),React.createElement('th',null,'Fiyat'))),
+          React.createElement('tbody',null,tesbihS.map(s=>React.createElement('tr',{key:s.id},React.createElement('td',null,s.mAd),React.createElement('td',null,s.urun),React.createElement('td',null,Utils.fmtDate(s.sipTarih)),React.createElement('td',null,Utils.fmtMoney(s.fiyat)))))
+        ))
+      )
+    ),
+    tab==='gecikme'&&React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'card-title',style:{marginBottom:16}},'Gecikti Siparisler'),
+      gecikmiS.length===0?React.createElement(Empty,{icon:'✅',text:'Gecikme yok!'}):
+      React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+        React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Musteri'),React.createElement('th',null,'Urun'),React.createElement('th',null,'Beklenen'),React.createElement('th',null,'Gecikme'),React.createElement('th',null,'Durum'))),
+        React.createElement('tbody',null,gecikmiS.map(s=>{var g=Math.abs(Utils.daysUntil(s.bekTeslim));return React.createElement('tr',{key:s.id,style:{background:'var(--red-light)'}},React.createElement('td',null,React.createElement('strong',null,s.mAd)),React.createElement('td',null,s.urun),React.createElement('td',null,Utils.fmtDate(s.bekTeslim)),React.createElement('td',null,React.createElement('span',{className:'badge badge-red'},g+' gun')),React.createElement('td',null,React.createElement(SBadge,{d:s.durum})));})
+        )
+      ))
+    ),
+    tab==='iptal'&&React.createElement('div',{className:'card'},
+      React.createElement('div',{className:'card-title',style:{marginBottom:16}},'Iptal Edilen Siparisler'),
+      iptalS.length===0?React.createElement(Empty,{icon:'✅',text:'Iptal yok'}):
+      React.createElement('div',{className:'table-wrap'},React.createElement('table',null,
+        React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',null,'Musteri'),React.createElement('th',null,'Urun'),React.createElement('th',null,'Tarih'),React.createElement('th',null,'Fiyat'),React.createElement('th',null,'Iptal Sebebi'))),
+        React.createElement('tbody',null,iptalS.map(s=>React.createElement('tr',{key:s.id},React.createElement('td',null,s.mAd),React.createElement('td',null,s.urun),React.createElement('td',null,Utils.fmtDate(s.sipTarih)),React.createElement('td',null,Utils.fmtMoney(s.fiyat)),React.createElement('td',null,React.createElement('span',{style:{color:'var(--text2)',fontStyle:'italic'}},s.iptalSebep||'—')))))
+      ))
+    )
+  );
+}
+
+function DashboardPage({siparisler,garantiler,setPage}){
+  var all=siparisler||[];
+  var aktif=all.filter(s=>s.durum!=='Teslim Edildi'&&s.durum!=='Iptal');
+  var depoda=all.filter(s=>s.durum==='Depoda');
+  var gecikti=all.filter(s=>Utils.isOverdue(s.bekTeslim,s.durum));
+  var acikG=(garantiler||[]).filter(g=>g.durum==='Acik');
+  var buHafta=all.filter(s=>{if(s.durum==='Teslim Edildi'||s.durum==='Iptal')return false;var d=Utils.daysUntil(s.bekTeslim);return d!==null&&d>=0&&d<=7;});
+  var son=all.slice().sort((a,b)=>new Date(b.sipTarih)-new Date(a.sipTarih)).slice(0,5);
+  return React.createElement('div',null,
+    React.createElement('div',{className:'page-header'},React.createElement('div',null,React.createElement('h2',null,'Genel Bakis'),React.createElement('p',{className:'text-muted text-sm'},new Date().toLocaleDateString('tr-TR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})))),
+    React.createElement('div',{className:'grid-4',style:{marginBottom:20}},
+      React.createElement('div',{className:'stat-card',style:{cursor:'pointer'},onClick:()=>setPage('siparisler')},React.createElement('div',{className:'stat-label'},'Aktif Siparis'),React.createElement('div',{className:'stat-value'},aktif.length),React.createElement('div',{className:'stat-sub'},'Devam eden')),
+      React.createElement('div',{className:'stat-card',style:{cursor:'pointer',borderColor:depoda.length>0?'var(--accent)':''},onClick:()=>setPage('teslimat')},React.createElement('div',{className:'stat-label'},'Depoda Hazir'),React.createElement('div',{className:'stat-value',style:{color:depoda.length>0?'var(--accent-dark)':''}},depoda.length),React.createElement('div',{className:'stat-sub'},'Teslimat bekliyor')),
+      React.createElement('div',{className:'stat-card',style:{cursor:'pointer',borderColor:gecikti.length>0?'var(--red)':''},onClick:()=>setPage('raporlar')},React.createElement('div',{className:'stat-label'},'Gecikti'),React.createElement('div',{className:'stat-value',style:{color:gecikti.length>0?'var(--red)':''}},gecikti.length),React.createElement('div',{className:'stat-sub'},'Teslim tarihi gecti')),
+      React.createElement('div',{className:'stat-card',style:{cursor:'pointer',borderColor:acikG.length>0?'var(--orange)':''},onClick:()=>setPage('garanti')},React.createElement('div',{className:'stat-label'},'Acik Servis'),React.createElement('div',{className:'stat-value',style:{color:acikG.length>0?'var(--orange)':''}},acikG.length),React.createElement('div',{className:'stat-sub'},'Garanti / Servis'))
+    ),
+    gecikti.length>0&&React.createElement('div',{className:'alert alert-danger',style:{marginBottom:16}},'⚠ '+gecikti.length+' gecikti siparisler var — ',React.createElement('span',{style:{cursor:'pointer',textDecoration:'underline'},onClick:()=>setPage('raporlar')},'Goruntule →')),
+    depoda.length>0&&React.createElement('div',{className:'alert alert-info',style:{marginBottom:16}},'📦 '+depoda.length+' siparis depoda — ',depoda.slice(0,3).map(s=>s.mTel?React.createElement('a',{key:s.id,href:Utils.waLink(s.mTel,'Sayin '+s.mAd+', siparisiniiz ('+s.urun+') depomuzda hazir. Botoso Mobilya.'),target:'_blank',rel:'noreferrer',style:{color:'#25D366',marginLeft:6}},s.mAd+' 📱'):null)),
+    React.createElement('div',{className:'grid-2',style:{gap:16}},
+      React.createElement('div',{className:'card'},
+        React.createElement('div',{className:'card-header'},React.createElement('div',{className:'card-title'},'Bu Hafta Teslim'),React.createElement('span',{className:'badge badge-orange'},buHafta.length+' siparis')),
+        buHafta.length===0?React.createElement(Empty,{icon:'📅',text:'Bu hafta teslim plani yok'}):
+        buHafta.slice(0,5).map(s=>React.createElement('div',{key:s.id,style:{display:'flex',alignItems:'center',padding:'10px 0',borderBottom:'1px solid var(--border)',gap:10}},
+          React.createElement('div',{style:{flex:1}},React.createElement('div',{style:{fontWeight:600,fontSize:13}},s.mAd),React.createElement('div',{className:'text-xs text-muted'},s.urun)),
+          React.createElement('div',{style:{textAlign:'right'}},React.createElement('div',{className:'text-sm'},Utils.fmtDate(s.bekTeslim)),React.createElement(SBadge,{d:s.durum}))
+        ))
+      ),
+      React.createElement('div',{className:'card'},
+        React.createElement('div',{className:'card-header'},React.createElement('div',{className:'card-title'},'Son Siparisler')),
+        son.map(s=>React.createElement('div',{key:s.id,style:{display:'flex',alignItems:'center',padding:'10px 0',borderBottom:'1px solid var(--border)',gap:10}},
+          React.createElement('div',{style:{flex:1}},React.createElement('div',{style:{fontWeight:600,fontSize:13}},s.mAd),React.createElement('div',{className:'text-xs text-muted'},s.urun+' · '+s.magaza)),
+          React.createElement('div',{style:{textAlign:'right'}},React.createElement('div',{style:{fontWeight:600,fontSize:13}},Utils.fmtMoney(s.fiyat)),React.createElement(SBadge,{d:s.durum}))
+        ))
+      )
+    )
+  );
+}
+
+function LoginPage({onLogin}){
+  return React.createElement('div',{className:'login-wrap'},
+    React.createElement('div',{className:'login-box'},
+      React.createElement('div',{className:'login-logo'},'Botoso'),
+      React.createElement('div',{className:'login-sub'},'Mobilya Yonetim Paneli'),
+      USERS.map(u=>React.createElement('div',{key:u.id,className:'login-btn',onClick:()=>onLogin(u.id)},
+        React.createElement('div',{className:'login-avatar',style:{background:u.color}},u.name.charAt(0)),
+        React.createElement('div',{className:'login-info'},React.createElement('p',null,u.name),React.createElement('span',null,u.role==='admin'?'Yonetici':u.role==='satis'?'Satis':'Teslimat')),
+        React.createElement('span',{style:{marginLeft:'auto',color:'var(--text3)',fontSize:18}},'→')
+      ))
+    )
+  );
+}
+
+/* ═══════ APP ═══════ */
+function App(){
+  const [curUser,setCurUser]=useLS('cur_user',null);
+  const [page,setPage]=useState('dashboard');
+  const [sip,setSip]=useLS('sip',[]);
+  const [mst,setMst]=useLS('mst',[]);
+  const [gar,setGar]=useLS('gar',[]);
+  const [kms,setKms]=useLS('kms',[]);
+  const [fas,setFas]=useLS('fas',[]);
+  const [svk,setSvk]=useLS('svk',[]);
+  const [toasts,showToast]=useToast();
+  const [garModal,setGarModal]=useState(false);
+  const [garSip,setGarSip]=useState(null);
+
+  if(!curUser)return React.createElement(LoginPage,{onLogin:id=>{setCurUser(id);setPage('dashboard');}});
+
+  var user=USERS.find(u=>u.id===curUser)||USERS[0];
+
+  function sipAdd(s){setSip(p=>[s,...p]);showToast('Siparis eklendi ✓','success');}
+  function sipUpd(id,ch){setSip(p=>p.map(s=>s.id===id?{...s,...ch}:s));}
+  function mstAdd(m){setMst(p=>[m,...p]);}
+  function mstUpd(id,ch){setMst(p=>p.map(m=>m.id===id?{...m,...ch}:m));}
+  function garAdd(g){setGar(p=>[g,...p]);}
+  function garUpd(id,ch){setGar(p=>p.map(g=>g.id===id?{...g,...ch}:g));}
+  function kmsAdd(k){setKms(p=>[k,...p]);}
+  function kmsUpd(id,ch){setKms(p=>p.map(k=>k.id===id?{...k,...ch}:k));}
+  function fasAdd(f){setFas(p=>[f,...p]);}
+  function fasUpd(id,ch){setFas(p=>p.map(f=>f.id===id?{...f,...ch}:f));}
+  function svkAdd(s){setSvk(p=>[s,...p]);}
+  function svkUpd(id,ch){setSvk(p=>p.map(s=>s.id===id?{...s,...ch}:s));}
+
+  function openGar(siparis){setGarSip(siparis);setGarModal(true);}
+  function saveGarFromSip(form){garAdd({...form,id:Store.genId(),sipId:garSip?garSip.id:''});setGarModal(false);setGarSip(null);showToast('Servis kaydi olusturuldu','success');}
+
+  var gecN=(sip||[]).filter(s=>Utils.isOverdue(s.bekTeslim,s.durum)).length;
+  var acikGN=(gar||[]).filter(g=>g.durum==='Acik').length;
+  var depodaN=(sip||[]).filter(s=>s.durum==='Depoda').length;
+
+  var nav=[
+    {id:'dashboard',icon:'🏠',label:'Ana Sayfa',roles:['admin','satis','teslimat']},
+    {id:'siparisler',icon:'📋',label:'Siparisler',roles:['admin','satis','teslimat'],badge:gecN},
+    {id:'musteriler',icon:'👥',label:'Musteriler',roles:['admin','satis']},
+    {id:'kumaslar',icon:'🧵',label:'Kumas Takip',roles:['admin','satis']},
+    {id:'fason',icon:'🏭',label:'Mobilya / Fason',roles:['admin','satis']},
+    {id:'teslimat',icon:'🚚',label:'Teslimat & Sevkiyat',roles:['admin','teslimat'],badge:depodaN},
+    {id:'garanti',icon:'🔧',label:'Garanti / Servis',roles:['admin','satis'],badge:acikGN},
+    {id:'raporlar',icon:'📊',label:'Raporlar',roles:['admin','satis']}
+  ].filter(n=>n.roles.includes(user.role));
+
+  var titles={dashboard:'Ana Sayfa',siparisler:'Siparisler',musteriler:'Musteriler',kumaslar:'Kumas Takip',fason:'Mobilya / Fason',teslimat:'Teslimat & Sevkiyat',garanti:'Garanti & Servis',raporlar:'Raporlar'};
+
+  return React.createElement('div',{className:'app-layout'},
+    React.createElement('aside',{className:'sidebar'},
+      React.createElement('div',{className:'sidebar-logo'},React.createElement('h1',null,'Botoso'),React.createElement('p',null,'Mobilya Yonetim')),
+      React.createElement('div',{className:'sidebar-user'},
+        React.createElement('div',{className:'s-avatar',style:{background:user.color}},user.name.charAt(0)),
+        React.createElement('div',null,React.createElement('div',{className:'s-name'},user.name),React.createElement('div',{className:'s-role'},user.role==='admin'?'Yonetici':user.role==='satis'?'Satis':'Teslimat'))
+      ),
+      React.createElement('nav',{className:'sidebar-nav'},
+        React.createElement('div',{className:'nav-section'},'Menu'),
+        nav.map(item=>React.createElement('div',{key:item.id,className:'nav-item'+(page===item.id?' active':''),onClick:()=>setPage(item.id)},
+          React.createElement('span',{className:'nav-icon'},item.icon),
+          React.createElement('span',null,item.label),
+          item.badge>0&&React.createElement('span',{className:'nav-badge'},item.badge)
+        ))
+      ),
+      React.createElement('div',{className:'sidebar-bottom'},
+        React.createElement('button',{className:'btn-logout',onClick:()=>{setCurUser(null);setPage('dashboard');}},'\u2190 Cikis Yap')
+      )
+    ),
+    React.createElement('div',{className:'main-area'},
+      React.createElement('div',{className:'topbar'},React.createElement('div',{className:'topbar-title'},titles[page]||page)),
+      React.createElement('div',{className:'page-content'},
+        page==='dashboard'&&React.createElement(DashboardPage,{siparisler:sip,garantiler:gar,setPage}),
+        page==='siparisler'&&React.createElement(SiparislerPage,{siparisler:sip,garantiler:gar,musteriler:mst,currentUser:curUser,onAdd:sipAdd,onUpdate:sipUpd,onGaranti:openGar,showToast}),
+        page==='musteriler'&&React.createElement(MusterilerPage,{musteriler:mst,siparisler:sip,garantiler:gar,onAdd:mstAdd,onUpdate:mstUpd,showToast}),
+        page==='kumaslar'&&React.createElement(KumasPage,{kumaslar:kms,musteriler:mst,onAdd:kmsAdd,onUpdate:kmsUpd,showToast}),
+        page==='fason'&&React.createElement(FasonPage,{fasonlar:fas,musteriler:mst,onAdd:fasAdd,onUpdate:fasUpd,showToast}),
+        page==='teslimat'&&React.createElement(TeslimatPage,{siparisler:sip,sevkiyatlar:svk,musteriler:mst,currentUser:curUser,onSipUpdate:sipUpd,onSevAdd:svkAdd,onSevUpdate:svkUpd,showToast}),
+        page==='garanti'&&React.createElement(GarantiPage,{garantiler:gar,onAdd:garAdd,onUpdate:garUpd,showToast}),
+        page==='raporlar'&&React.createElement(RaporlarPage,{siparisler:sip})
+      )
+    ),
+    React.createElement(Toasts,{ts:toasts}),
+    React.createElement(GarantiForm,{open:garModal,mAd:garSip?garSip.mAd:'',urun:garSip?garSip.urun:'',onClose:()=>{setGarModal(false);setGarSip(null);},onSave:saveGarFromSip})
+  );
+}
+
+ReactDOM.render(React.createElement(App),document.getElementById('root'));
+</script>
+</body>
+</html>
